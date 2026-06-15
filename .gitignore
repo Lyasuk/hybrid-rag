@@ -1,0 +1,20 @@
+# secrets
+.env
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# model / data caches
+.cache/
+.fastembed_cache/
+*.onnx
+
+# os/editor
+.DS_Store
+.idea/
+.vscode/

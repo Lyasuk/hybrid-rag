@@ -1,0 +1,19 @@
+# Tiny relevance set: each query -> the corpus doc that should be retrieved.
+# `kind` splits the set so the per-category breakdown shows the real story:
+# each single retriever has a weak category; the hybrid stays strong on both.
+#   paraphrase -> wording avoids the target doc's vocabulary (favours dense)
+#   exact      -> hinges on a rare token present in the target (favours BM25)
+
+- {kind: paraphrase, relevant: embeddings,    query: "turn a piece of text into coordinates where related ideas land near each other"}
+- {kind: paraphrase, relevant: rrf,           query: "blend two ranked orderings from different searchers whose numbers are not comparable"}
+- {kind: paraphrase, relevant: reranking,     query: "re-order a shortlist by judging each item against the question jointly in one pass"}
+- {kind: paraphrase, relevant: rag,           query: "let an assistant look things up in my own documents so it stops inventing facts"}
+- {kind: paraphrase, relevant: hybrid_search, query: "combine two different retrieval methods so they cover each other's weak spots"}
+- {kind: paraphrase, relevant: chunking,      query: "break a long article into smaller overlapping windows before storing it"}
+
+- {kind: exact, relevant: bm25,       query: "what do the k1 and b hyperparameters control"}
+- {kind: exact, relevant: pgvector,   query: "which operator does postgres use for cosine distance"}
+- {kind: exact, relevant: ann,        query: "what does the ef_search parameter trade against latency"}
+- {kind: exact, relevant: ann,        query: "IVFFlat probes parameter and k-means lists"}
+- {kind: exact, relevant: evaluation, query: "nDCG discounts relevance by position"}
+- {kind: exact, relevant: bm25,       query: "out-of-vocabulary rare identifiers and error codes"}

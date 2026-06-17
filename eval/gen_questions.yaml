@@ -1,0 +1,20 @@
+# Generation-eval questions for the /ask path.
+#   answerable: true  -> the corpus (RAG concepts) contains the answer; a faithful
+#                        answer states it and cites the source.
+#   answerable: false -> off-topic; a FAITHFUL system must refuse ("not in the
+#                        context") rather than invent an answer. This is the
+#                        hallucination test — credit is given for refusing.
+
+- { answerable: true,  query: "What do the k1 and b parameters control in BM25?" }
+- { answerable: true,  query: "Which operator does pgvector use for cosine distance?" }
+- { answerable: true,  query: "What is Reciprocal Rank Fusion and why combine ranked lists with it?" }
+- { answerable: true,  query: "Why combine dense vector search with lexical BM25 search?" }
+- { answerable: true,  query: "What does a cross-encoder reranker do that a bi-encoder does not?" }
+- { answerable: true,  query: "Why chunk documents with overlap before indexing them?" }
+- { answerable: true,  query: "What problem does retrieval-augmented generation solve?" }
+- { answerable: true,  query: "What does the ef_search parameter trade off in HNSW indexes?" }
+
+- { answerable: false, query: "What is the capital of France?" }
+- { answerable: false, query: "Who won the 2024 World Series?" }
+- { answerable: false, query: "How do I fine-tune Llama 3 with LoRA and QLoRA?" }
+- { answerable: false, query: "What is the boiling point of water at sea level?" }

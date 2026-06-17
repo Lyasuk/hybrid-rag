@@ -98,6 +98,36 @@ The point isn't the absolute numbers on a toy corpus — it's that **hybrid is �
 the better of the two single methods on every query type**, which is exactly the
 property you want when real queries are a mix of both.
 
+### Generation quality (faithfulness)
+
+Retrieval metrics don't tell you whether the *answer* is grounded. A second
+harness ([`eval/eval_generation.py`](eval/eval_generation.py)) scores the `/ask`
+path with a **cross-model LLM-as-judge** — answers written by Claude Haiku, judged
+by a *different* model (Groq Llama/Qwen) so nothing grades its own work — over a
+set that mixes answerable questions with deliberately **unanswerable** ones (the
+hallucination test):
+
+| metric | score | n |
+|---|---|---|
+| faithfulness — every claim supported by the retrieved context | **1.00** | 12 |
+| answer relevance | 1.00 | 12 |
+| inline-citation validity | 1.00 | 12 |
+| faithful on **unanswerable** queries (credit = correctly refused, no hallucination) | **1.00** | 4 |
+| **judge ↔ human agreement** (the judge is itself validated) | **1.00** | 8 |
+
+Crucially the judge is **not taken on trust**: it is checked against a small
+hand-labelled set ([`eval/judge_calibration.yaml`](eval/judge_calibration.yaml))
+and that agreement number is reported next to the scores. On this set the system
+stayed faithful on every question — including correctly refusing all four
+off-topic ones instead of inventing an answer.
+
+```bash
+python -m eval.eval_generation   # needs the index built + LLM_PROVIDER / keys
+```
+
+*Small, clear-cut set (n=12): the signal is the **method** — faithfulness, a
+refusal/hallucination test, and a calibrated judge — not the headline 1.00.*
+
 ## Design notes & honest scope
 
 - **In-memory BM25** keeps the demo dependency-light. At scale the lexical side
@@ -114,7 +144,7 @@ property you want when real queries are a mix of both.
 ```
 app/        config · db(pgvector) · embeddings · chunking · index · retrieval · rerank · llm · api · cli
 data/corpus markdown corpus (self-documenting: each doc explains one concept)
-eval/       qrels + Recall@k / MRR harness
+eval/       retrieval harness (Recall@k/MRR) + generation harness (faithfulness, LLM-as-judge)
 tests/      pure-logic unit tests (RRF, chunking)
 ```
 

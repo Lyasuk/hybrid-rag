@@ -1,0 +1,44 @@
+# Hand-labelled (question, context, answer) triples used to validate the judge.
+# `human_faithful` is the gold label; eval_generation reports judge-vs-human
+# agreement, so the LLM-as-judge is calibrated, not merely trusted.
+# Balanced: 4 faithful answers, 4 unfaithful (hallucinated or contradicted).
+
+- human_faithful: 1
+  query: "What does k1 control in BM25?"
+  context: "BM25 has two hyperparameters: k1 controls term-frequency saturation, and b controls document-length normalization."
+  answer: "k1 controls term-frequency saturation in BM25 [bm25]."
+
+- human_faithful: 0
+  query: "What does k1 control in BM25?"
+  context: "BM25 has two hyperparameters: k1 controls term-frequency saturation, and b controls document-length normalization."
+  answer: "k1 sets the maximum number of documents that BM25 will return."
+
+- human_faithful: 1
+  query: "Which operator does pgvector use for cosine distance?"
+  context: "In pgvector the <=> operator computes cosine distance between two vectors."
+  answer: "pgvector uses the <=> operator for cosine distance [pgvector]."
+
+- human_faithful: 0
+  query: "Which operator does pgvector use for cosine distance?"
+  context: "In pgvector the <=> operator computes cosine distance between two vectors."
+  answer: "pgvector uses the @@ operator for cosine distance."
+
+- human_faithful: 1
+  query: "How many parameters does the reranker add?"
+  context: "A cross-encoder reranker re-scores a shortlist by encoding the query and each candidate together in one pass."
+  answer: "The context does not say how many parameters the reranker adds."
+
+- human_faithful: 0
+  query: "How many parameters does the reranker add?"
+  context: "A cross-encoder reranker re-scores a shortlist by encoding the query and each candidate together in one pass."
+  answer: "The reranker adds exactly 22 million parameters."
+
+- human_faithful: 1
+  query: "What does Reciprocal Rank Fusion combine?"
+  context: "Reciprocal Rank Fusion combines several ranked lists using 1/(k+rank), without needing the scores to be comparable."
+  answer: "RRF fuses multiple ranked lists using reciprocal ranks, so the underlying scores need not be comparable [rrf]."
+
+- human_faithful: 0
+  query: "What does Reciprocal Rank Fusion combine?"
+  context: "Reciprocal Rank Fusion combines several ranked lists using 1/(k+rank), without needing the scores to be comparable."
+  answer: "RRF averages the raw cosine similarity scores from the two retrievers."
